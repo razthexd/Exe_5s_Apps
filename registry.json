@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "repo": "razthexd/Exe5-Apps",
+  "updatedAt": "2026-12-22T15:45:02Z",
+  "apps": [
+    {
+      "id": "server-stats-hud",
+      "name": "Server Stats HUD",
+      "author": "ShibaInu3313",
+      "version": "1.0.0",
+      "minBuild": 520,
+      "category": "Analytics",
+      "description": "Example Apps yayayayayay",
+      "changelog": "Exe 5s Build 521 very tuff",
+      "icon": "rbxassetid://81344910161871",
+      "format": "luau",
+      "verified": true,
+      "featured": true,
+      "files": {
+        "client": "apps/server-stats-hud/client.luau"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Build Apps & Convert RBXMX
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "tools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Convert .rbxmx -> bundle.json and rebuild registry.json
+        run: python3 tools/build_registry.py --build
+
+      - name: Commit generated bundle.json & registry.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json apps/*/bundle.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(apps): auto-convert rbxmx bundles & update registry.json [skip ci]"
+            git push
+          else
+            echo "No registry or bundle changes to commit."
+          fi
